@@ -34,6 +34,18 @@ function analysisErrorKey(error) {
   return error?.code === ExifLogic.ERROR_CODES.unsupportedFormat ? "error.unsupported" : "error.unreadable";
 }
 
+/** メタ情報がない場合と、解析できず有無を判定できない場合を分ける。 */
+function readMetadata(buffer) {
+  try {
+    return { kind: "tags", tags: ExifReader.load(buffer) };
+  } catch (error) {
+    if (error instanceof ExifReader.errors.MetadataMissingError) {
+      return { kind: "tags", tags: {} };
+    }
+    return { kind: "status", key: "error.metadataUnreadable" };
+  }
+}
+
 I18n.init();
 langToggle.addEventListener("click", () => {
   I18n.setLanguage(I18n.language === "ja" ? "en" : "ja");
@@ -98,14 +110,7 @@ async function handleFile(file) {
     ExifLogic.stripMetadata(bytes, format);
     const imageBlob = new Blob([bytes], { type: ExifLogic.mimeForFormat(format) });
     await loadImage(imageBlob);
-    let tags;
-    try {
-      tags = ExifReader.load(arrayBuffer);
-    } catch {
-      // 構造と画像復号が正常なら、ExifReaderの解析失敗はメタ情報なしとして扱う。
-      tags = {};
-    }
-    metaState = { kind: "tags", tags };
+    metaState = readMetadata(arrayBuffer);
     renderMeta();
 
     originalImageBlob = imageBlob;
@@ -214,14 +219,17 @@ cleanButton.addEventListener("click", async () => {
       blob = await reencodeImage(originalImageBlob, originalMimeType);
     }
     const output = await blob.arrayBuffer();
+    const metadata = readMetadata(output);
     let verify;
-    try {
-      const remaining = ExifLogic.countSensitiveTags(ExifReader.load(output));
+    if (metadata.kind !== "tags") {
+      verify = { key: "verify.unknown" };
+    } else if (Object.keys(metadata.tags).length === 0) {
+      verify = { key: "verify.noMetadata" };
+    } else {
+      const remaining = ExifLogic.countSensitiveTags(metadata.tags);
       verify = remaining === 0
         ? { key: "verify.clean" }
         : { key: "verify.remaining", values: { count: remaining } };
-    } catch {
-      verify = { key: "verify.noMetadata" };
     }
     resultState = { kind: "done", summary, verify };
     renderResult();

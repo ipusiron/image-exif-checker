@@ -29,6 +29,7 @@ const I18n = (() => {
     'status.cleaning': 'メタ情報を削除中...',
     'error.unsupported': 'この形式には対応していません。JPEG（.jpg / .jpeg）または PNG（.png）を選んでください。',
     'error.unreadable': '画像を読み取れませんでした。ファイルが壊れている可能性があります。',
+    'error.metadataUnreadable': '画像は読み込めましたが、メタ情報を解析できないため、情報漏洩リスクは判定できません。削除して保存することはできます。',
     'error.saveFailed': '画像を保存できませんでした。別の画像か削除方式を選んで、もう一度お試しください。',
     'risk.found': '情報漏洩リスクのある項目が {count} 件見つかりました',
     'risk.none': '情報漏洩リスクのある項目は見つかりませんでした',
@@ -47,6 +48,7 @@ const I18n = (() => {
     'verify.clean': '残っている項目: 0 件（画像の幅・高さなど構造の情報のみ）',
     'verify.remaining': '残っている機微タグ: {count} 件。保存した画像を確認してください。',
     'verify.noMetadata': 'メタ情報は残っていません（機微タグ 0 件）。',
+    'verify.unknown': '保存用画像のメタ情報を解析できないため、機微タグが残っているか確認できませんでした。',
     'list.separator': '、',
     'text.sentenceJoin': ''
   };
@@ -81,6 +83,8 @@ const I18n = (() => {
     'status.cleaning': 'Removing the metadata...',
     'error.unsupported': 'This format is not supported. Choose a JPEG (.jpg / .jpeg) or a PNG (.png).',
     'error.unreadable': 'The image could not be read. The file may be damaged.',
+    'error.metadataUnreadable':
+      'The image loaded, but its metadata could not be parsed, so the privacy risk is unknown. You can still remove metadata and save it.',
     'error.saveFailed': 'The image could not be saved. Choose another image or another removal method and try again.',
     'risk.found': '{count} item(s) that could leak personal information were found',
     'risk.none': 'No item that could leak personal information was found',
@@ -99,6 +103,7 @@ const I18n = (() => {
     'verify.clean': 'Remaining items: 0 (only structural values such as width and height)',
     'verify.remaining': 'Remaining sensitive tags: {count}. Check the saved image.',
     'verify.noMetadata': 'No metadata remains (0 sensitive tags).',
+    'verify.unknown': 'The output image\'s metadata could not be parsed, so we could not check whether sensitive tags remain.',
     'list.separator': ', ',
     'text.sentenceJoin': ' '
   };

@@ -14,7 +14,7 @@ const commentLine = /^\s*(\/\/|\/\*|\*)/;
 test("i18n: 日本語と英語でキーの集合が同じ", () => {
   assert.deepEqual(Object.keys(I18n.ja).filter(key => !(key in I18n.en)), [], "英語に無いキー");
   assert.deepEqual(Object.keys(I18n.en).filter(key => !(key in I18n.ja)), [], "日本語に無いキー");
-  assert.equal(Object.keys(I18n.ja).length, 46);
+  assert.equal(Object.keys(I18n.ja).length, 48);
 });
 
 test("i18n: 差し込みの名前が日本語と英語で一致する", () => {

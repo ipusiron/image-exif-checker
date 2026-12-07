@@ -128,6 +128,10 @@ tEXt, zTXt, iTXt, eXIf, tIME, dSIG, iCCP and unknown chunks are dropped.
 3. Build the output blob with the chosen removal method.
 4. Re-check the output with ExifReader, show the result, and download the image.
 
+If the image loads but its metadata cannot be parsed, the tool reports that the privacy risk is unknown.
+You can still remove metadata and save the image. If the output cannot be re-checked, the tool reports that failure instead of claiming that zero sensitive tags remain.
+Only ExifReader's specific metadata-missing error is treated as a normal result with no metadata.
+
 ### 🔍 Extracting the Exif data
 
 The tool parses the Exif metadata with the ExifReader library.
